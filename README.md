@@ -22,6 +22,7 @@ Simulator under Xcode → Settings → Components. You also need Node 20 or newe
 Do **not** copy `node_modules` from another machine; run `npm install` on the Mac.
 
 Terminal 1, the API:
+
 ```sh
 cd server
 npm install
@@ -29,10 +30,13 @@ npm start          # → woran API on http://0.0.0.0:4000
 ```
 
 Terminal 2, the app:
+
 ```sh
 cd mobile
 npm install
 npx expo start     # then press  i  to open the iOS Simulator
+npx expo start --ios # this runs the iphone simulator immediately (only on MacOS!!)
+
 ```
 
 The first launch installs Expo Go in the simulator. If macOS asks whether `node`
@@ -42,20 +46,22 @@ If the app shows "Can't reach the API", check that terminal 1 is running. You ca
 also point the app at the API by hand: `EXPO_PUBLIC_API_URL=http://localhost:4000 npx expo start`.
 
 ## What's stubbed
+
 - Weather and schedule on Today ("52°F, cloudy", "Class + work shift").
 - Buy/Borrow just marks the item as owned.
 - The Figma's five Plans screens (timeline, pick, build, try-on, saved) are one screen: `plans/[id].js`.
 
 ## API
-| Method | Path | |
-|---|---|---|
-| GET | /api/items | closet items (incl. not-owned wishlist) |
-| POST | /api/items/:id/acquire | buy/borrow a missing piece |
-| GET | /api/today | weather + outfit suggestions |
-| POST | /api/wear | `{itemIds}` log an outfit as worn |
-| GET/POST | /api/outfits | saved outfits `{name, itemIds}` |
-| GET/POST | /api/clear-out | items unworn 6+ months / `{decisions:{id:"keep"\|"sell"\|"donate"}}` |
-| GET | /api/sell | items to list, listings, donate bag |
-| POST | /api/listings | `{itemId, title, size, condition, price}` |
-| GET | /api/events, /api/events/:id | event plans |
-| PUT | /api/events/:id | `{itemIds, status}` (first id = statement piece) |
+
+| Method   | Path                         |                                                                      |
+| -------- | ---------------------------- | -------------------------------------------------------------------- |
+| GET      | /api/items                   | closet items (incl. not-owned wishlist)                              |
+| POST     | /api/items/:id/acquire       | buy/borrow a missing piece                                           |
+| GET      | /api/today                   | weather + outfit suggestions                                         |
+| POST     | /api/wear                    | `{itemIds}` log an outfit as worn                                    |
+| GET/POST | /api/outfits                 | saved outfits `{name, itemIds}`                                      |
+| GET/POST | /api/clear-out               | items unworn 6+ months / `{decisions:{id:"keep"\|"sell"\|"donate"}}` |
+| GET      | /api/sell                    | items to list, listings, donate bag                                  |
+| POST     | /api/listings                | `{itemId, title, size, condition, price}`                            |
+| GET      | /api/events, /api/events/:id | event plans                                                          |
+| PUT      | /api/events/:id              | `{itemIds, status}` (first id = statement piece)                     |
