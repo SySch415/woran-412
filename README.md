@@ -65,3 +65,21 @@ also point the app at the API by hand: `EXPO_PUBLIC_API_URL=http://localhost:400
 | POST     | /api/listings                | `{itemId, title, size, condition, price}`                            |
 | GET      | /api/events, /api/events/:id | event plans                                                          |
 | PUT      | /api/events/:id              | `{itemIds, status}` (first id = statement piece)                     |
+
+## Contributions
+
+Figma protoype was designed by CSE 463 - group 7 team:
+
+- Simon Schmidt
+- Manisha Chakraborty
+- Therese Fagre
+- Skylar Rogers
+- Will Cai
+- Rayan Lekeme
+
+Development team (CSE 412 - Group 18):
+
+- Simon Schmidt
+- Isaiah Reeves
+- Rithvik Uppala
+- Rujun Li
