@@ -2,6 +2,7 @@
 // Later: swap the arrays in seed.js for Postgres queries (e.g. with `pg`).
 import express from 'express';
 import cors from 'cors';
+import authRouter from './auth.js';
 import { items, events, outfits, wearLogs, listings } from './seed.js';
 
 const PORT = process.env.PORT || 4000;
@@ -10,6 +11,7 @@ const SIX_MONTHS = 182 * 24 * 60 * 60 * 1000;
 const app = express();
 app.use(cors());
 app.use(express.json());
+app.use('/api/auth', authRouter);
 app.use('/images', express.static(new URL('../public/images', import.meta.url).pathname));
 
 const byId = (id) => items.find((i) => i.id === Number(id));
