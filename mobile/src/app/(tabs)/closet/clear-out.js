@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 import { router } from 'expo-router';
-import { api, useApi } from '../../api';
-import { Button, Card, Chip, ItemImage, Loader, Muted, Screen, colors, s } from '../../ui';
+import { api, useApi } from '../../../api';
+import { Button, Card, Chip, ItemImage, Loader, Muted, Screen, colors, s } from '../../../ui';
 
 const ACTIONS = [['keep', 'Keep'], ['sell', 'Sell'], ['donate', 'Donate']];
 const monthYear = (iso) => new Date(iso).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });

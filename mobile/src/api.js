@@ -2,6 +2,7 @@
 // so reuse its host (works for web and for Expo Go on a phone on your Wi-Fi).
 import { useCallback, useState } from 'react';
 import Constants from 'expo-constants';
+import { getSession } from './session';
 import { useFocusEffect } from 'expo-router';
 
 const host = Constants.expoConfig?.hostUri?.split(':')[0] ?? 'localhost';
@@ -12,7 +13,10 @@ export const imageUrl = (file) => (file ? `${API_URL}/images/${file}` : null);
 async function request(method, path, body) {
   const res = await fetch(API_URL + path, {
     method,
-    headers: body ? { 'Content-Type': 'application/json' } : undefined,
+        headers: {
+      ...(body ? { 'Content-Type': 'application/json' } : {}),
+      ...(getSession() ? { Authorization: `Bearer ${getSession().token}` } : {}),
+    },
     body: body ? JSON.stringify(body) : undefined,
   });
   const data = await res.json();

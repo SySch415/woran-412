@@ -1,7 +1,7 @@
 import { Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useApi } from '../../api';
-import { Button, Card, ItemImage, Loader, Muted, Owned, Screen, colors, s } from '../../ui';
+import { useApi } from '../../../api';
+import { Button, Card, ItemImage, Loader, Muted, Owned, Screen, colors, s } from '../../../ui';
 
 export default function Worn() {
   const { ids = '' } = useLocalSearchParams();

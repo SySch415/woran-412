@@ -1,7 +1,7 @@
 import { Pressable, Text, View } from 'react-native';
 import { router } from 'expo-router';
-import { useApi } from '../../api';
-import { Card, Loader, Muted, Screen, colors, s } from '../../ui';
+import { useApi } from '../../../api';
+import { Card, Loader, Muted, Screen, colors, s } from '../../../ui';
 
 const STATUS = { not_planned: 'Outfit not planned', plan_saved: 'Plan saved', ready: 'Outfit ready' };
 const daysAway = (date) => Math.ceil((Date.parse(date + 'T12:00:00') - Date.now()) / 86400000);

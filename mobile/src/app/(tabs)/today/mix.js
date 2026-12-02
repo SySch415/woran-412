@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Modal, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
-import { api, useApi } from '../../api';
-import { Button, Card, H2, ItemImage, Loader, Muted, Screen, colors, s } from '../../ui';
+import { api, useApi } from '../../../api';
+import { Button, Card, H2, ItemImage, Loader, Muted, Screen, colors, s } from '../../../ui';
 
 const CATEGORIES = [['top', 'Tops'], ['bottom', 'Bottoms'], ['shoes', 'Shoes']];
 

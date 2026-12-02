@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 import { router } from 'expo-router';
-import { api, useApi } from '../../api';
-import { Button, Card, ItemImage, Loader, Muted, Screen, colors, s } from '../../ui';
+import { api, useApi } from '../../../api';
+import { Button, Card, ItemImage, Loader, Muted, Screen, colors, s } from '../../../ui';
 
 const daysSince = (iso) => Math.floor((Date.now() - Date.parse(iso)) / 86400000);
 

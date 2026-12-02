@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
-import { api, useApi } from '../../api';
-import { Button, Card, H2, ItemImage, Loader, Muted, Owned, Screen, colors, s } from '../../ui';
+import { api, useApi } from '../../../api';
+import { Button, Card, H2, ItemImage, Loader, Muted, Owned, Screen, colors, s } from '../../../ui';
 
 // One screen for the whole Figma flow: pick statement → complete the look → try-on check.
 export default function EventPlan() {
