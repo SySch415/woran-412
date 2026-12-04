@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useApi } from '../../../api';
 import { Button, Card, Chip, H2, ItemImage, Loader, Muted, Screen, colors, s } from '../../../ui';
@@ -44,6 +44,7 @@ function Items() {
           <View style={{ width: 100 }}><Button title="Review" onPress={() => router.push('/closet/clear-out')} /></View>
         </Card>
       )}
+      <View style={s.row}><Button title="Add item" onPress={() => router.push('/closet/item')} /></View>
       <Loader data={items.data} error={items.error}>
         {(all) =>
           GROUPS.map(([label, cats]) => {
@@ -57,10 +58,14 @@ function Items() {
                 </View>
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
                   {group.map((item) => (
-                    <View key={item.id} style={{ width: 108, gap: 4 }}>
+                    <Pressable
+                      key={item.id}
+                      onPress={() => router.push({ pathname: '/closet/item', params: { id: item.id } })}
+                      style={{ width: 108, gap: 4 }}
+                    >
                       <ItemImage item={item} size={108} />
                       <Text style={{ fontSize: 13, color: colors.text }}>{item.name}</Text>
-                    </View>
+                    </Pressable>
                   ))}
                 </View>
               </View>
