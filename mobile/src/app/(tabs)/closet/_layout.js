@@ -1,1 +1,3 @@
-export { TabStack as default } from '../../../ui';
+import { TabStack } from '../../../ui';
+
+export default TabStack;
