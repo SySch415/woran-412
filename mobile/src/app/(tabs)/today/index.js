@@ -16,12 +16,16 @@ export default function Today() {
   const [weather, setWeather] = useState('Sunny, 95F');
   const [occasionId, setOccasionId] = useState(null);
   const [error, setError] = useState(null);
+  const [notice, setNotice] = useState(null);
 
   const generate = async () => {
     setError(null);
+    setNotice(null);
     if (!occasionId) return setError('Pick an occasion');
     try {
-      await api.post('/api/recommendations/generate', { weatherContext: weather, occasionId });  // INSERT
+      const { created } = await api.post('/api/recommendations/generate', { weatherContext: weather, occasionId });  // INSERT
+      if (created === 0) setError('None of your saved outfits match this occasion or weather.');
+      else setNotice(`Added ${created} recommendation${created === 1 ? '' : 's'}.`);
       recs.reload();
     } catch (e) {
       setError(e.message);
@@ -52,6 +56,7 @@ export default function Today() {
           ))}
         </View>
         {error ? <Text style={{ color: colors.warn }}>{error}</Text> : null}
+        {notice ? <Text style={{ color: colors.green }}>{notice}</Text> : null}
         <View style={{ flexDirection: 'row' }}>
           <Button title="Generate" onPress={generate} />
         </View>
