@@ -9,14 +9,15 @@ const tab = (title, icon) => ({
 });
 
 export default function TabsLayout() {
-  if (!getSession()) return <Redirect href="/login" />;
+  const session = getSession();
+  if (!session) return <Redirect href="/login" />;
 
   return (
-    <Tabs screenOptions={{ headerShown: false, tabBarActiveTintColor: colors.green, tabBarInactiveTintColor: colors.muted }}>
-      <Tabs.Screen name="today" options={tab('Today', 'sunny-outline')} />
+    <Tabs key={session.user.id} screenOptions={{ headerShown: false, tabBarActiveTintColor: colors.green, tabBarInactiveTintColor: colors.muted }}>
+      <Tabs.Screen name="today" options={tab('For you', 'sunny-outline')} />
       <Tabs.Screen name="closet" options={tab('Closet', 'shirt-outline')} />
-      <Tabs.Screen name="plans" options={tab('Plans', 'calendar-outline')} />
-      <Tabs.Screen name="sell" options={tab('Sell', 'pricetag-outline')} />
+      <Tabs.Screen name="outfits" options={tab('Outfits', 'albums-outline')} />
+      <Tabs.Screen name="profile" options={tab('Profile', 'person-outline')} />
     </Tabs>
   );
 }
